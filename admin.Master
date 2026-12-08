@@ -153,6 +153,7 @@
                             <div class="sb-sidenav-collapse-arrow">
                                 <i class="fas fa-angle-down"></i>
                             </div>
+
                         </a>
 
                         <div class="collapse" id="collapseNotifications"
@@ -162,6 +163,12 @@
                                 <a class="nav-link" href="notification.aspx">
                                     Send Notification
                                 </a>
+                                <a class="nav-link" href="Adminviewnotif.aspx">
+    <div class="sb-nav-link-icon">
+        <i class="fas fa-bell"></i>
+    </div>
+    View Notifications
+</a>
                             </nav>
 
 

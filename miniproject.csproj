@@ -173,6 +173,7 @@
     <Content Include="fileupload.aspx" />
     <Content Include="performance.aspx" />
     <Content Include="viewperformance.aspx" />
+    <Content Include="Adminviewnotif.aspx" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -301,7 +302,6 @@
     </Compile>
     <Compile Include="viewstaff.aspx.cs">
       <DependentUpon>viewstaff.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="viewstaff.aspx.designer.cs">
       <DependentUpon>viewstaff.aspx</DependentUpon>
@@ -375,6 +375,13 @@
     </Compile>
     <Compile Include="viewperformance.aspx.designer.cs">
       <DependentUpon>viewperformance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Adminviewnotif.aspx.cs">
+      <DependentUpon>Adminviewnotif.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Adminviewnotif.aspx.designer.cs">
+      <DependentUpon>Adminviewnotif.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

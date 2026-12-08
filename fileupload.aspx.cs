@@ -18,24 +18,36 @@ namespace miniproject
 
         protected void Button1_Click(object sender, EventArgs e)
         {
+            int id = Convert.ToInt32(Session["id"]);
+
+            dpoperation db = new dpoperation();
 
             if (FileUpload1.HasFile)
             {
+                string filename = FileUpload1.FileName;
 
+                string path=Server.MapPath("~/images/" + filename);
+                FileUpload1.SaveAs(path);
 
-                FileUpload1.SaveAs(Server.MapPath("~/images/" + FileUpload1.FileName));
-                int id = Convert.ToInt32(Session["id"]);
+                string check = "select * from fileupload where id='" + id + "'";
+                DataTable dt = db.exetable(check);
 
+                if (dt.Rows.Count > 0)
+                {
+                    string query = "update fileupload set filename='" + FileUpload1.FileName + "' where id='" + id + "'";
+                    db.exenonquery(query);
+                }
+                else
+                {
+                    string query = "insert into fileupload(id,filename) values('"+id+ "','"+filename+"'')";
+                    db.exenonquery(query);
+                }
 
-                string query = "insert into fileupload values('" + id + "','" + FileUpload1.FileName + "')";
-                dpoperation db = new dpoperation();
-                DataTable dt = new DataTable();
-                dt = db.exetable(query);
-
+                Response.Redirect("staffprofile.aspx");
             }
             else
             {
-                Label1.Text = "no file uploaded";
+                Label1.Text = "No new photo selected. Existing photo remains unchanged.";
             }
         }
     }

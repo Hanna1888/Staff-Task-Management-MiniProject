@@ -18,10 +18,19 @@
         <asp:BoundField DataField="duedate" HeaderText="Due Date"
             DataFormatString="{0:dd-MM-yyyy}" />
 
-        <asp:BoundField DataField="status" HeaderText="Status" />
+        <asp:BoundField DataField="status" HeaderText="Current Status" />
 
         <asp:TemplateField HeaderText="Update Status">
     <ItemTemplate>
+
+        <asp:DropDownList ID="ddlStatus" runat="server">
+            <asp:ListItem Text="Select Status" Value=""></asp:ListItem>
+            <asp:ListItem Text="Pending" Value="Pending"></asp:ListItem>
+            <asp:ListItem Text="In Progress" Value="In Progress"></asp:ListItem>
+            <asp:ListItem Text="Completed" Value="Completed"></asp:ListItem>
+
+            </asp:DropDownList>
+
 
         
 

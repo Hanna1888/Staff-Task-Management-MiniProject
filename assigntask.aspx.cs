@@ -42,6 +42,7 @@ namespace miniproject
 
             dpoperation db = new dpoperation();
             db.exenonquery(query);
+            Response.Redirect("viewtasksadm.aspx");
         }
     }
 }

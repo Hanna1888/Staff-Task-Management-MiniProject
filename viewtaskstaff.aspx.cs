@@ -13,9 +13,15 @@ namespace miniproject
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if(!IsPostBack)
+            if (!IsPostBack)
             {
-                int id = Convert.ToInt32(Session["id"]);
+                loadtasks();
+            }
+        }
+
+        void loadtasks()
+        {
+            int id = Convert.ToInt32(Session["id"]);
 
                 string query = "select * from tasks where id='" + id + "'";
                 dpoperation db = new dpoperation();
@@ -27,7 +33,7 @@ namespace miniproject
                 GridView1.DataBind();
 
             }
-        }
+        
 
         protected void GridView1_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -43,13 +49,17 @@ namespace miniproject
         {
             
             Button btn = (Button)sender;
+            GridViewRow row = (GridViewRow)btn.NamingContainer;
 
             int taskid = Convert.ToInt32(btn.CommandArgument);
+            DropDownList ddl = (DropDownList)row.FindControl("ddlStatus");
+            string status = ddl.SelectedValue;
 
-            string query = "update tasks set status='Completed' where taskid='" + taskid + "'";
+            string query = "update tasks set status='"+status+"' where taskid='" + taskid + "'";
 
             dpoperation db = new dpoperation();
             db.exenonquery(query);
+            loadtasks();
 
             Response.Redirect("viewtaskstaff.aspx");
         }

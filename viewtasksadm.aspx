@@ -8,7 +8,7 @@
             <asp:BoundField DataField="task" HeaderText="task" />
             <asp:BoundField DataField="date" HeaderText="assigned date" />
             <asp:BoundField DataField="duedate" HeaderText="due date" />
-            <asp:BoundField DataField="status" HeaderText="status" />
+            <asp:BoundField DataField="status" HeaderText="Status" />
         </Columns>
         
     </asp:GridView>

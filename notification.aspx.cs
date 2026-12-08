@@ -38,6 +38,8 @@ namespace miniproject
 
 
             TextBox1.Text = " ";
+
+            Response.Redirect("Adminviewnotif.aspx");
         }
     }
 }
